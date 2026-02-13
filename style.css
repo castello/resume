@@ -1,0 +1,610 @@
+/* ===== 기본 설정 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 60px;
+}
+
+body {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ===== CSS 변수 (라이트/다크) ===== */
+:root,
+[data-theme="light"] {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface-alt: #fafbfd;
+  --text: #1a1a2e;
+  --text-sub: #4a4a6a;
+  --text-muted: #8892b0;
+  --border: #e8ecf1;
+  --accent: #4361ee;
+  --accent-hover: #3a0ca3;
+  --accent-bg: #eef0fb;
+  --header-bg-1: #1a1a2e;
+  --header-bg-2: #16213e;
+  --header-bg-3: #0f3460;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --dot-empty: #dde1ec;
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a1a;
+  --surface: #141425;
+  --surface-alt: #1a1a30;
+  --text: #e2e8f0;
+  --text-sub: #a0aec0;
+  --text-muted: #718096;
+  --border: #2d2d4a;
+  --accent: #6c83f7;
+  --accent-hover: #8da0ff;
+  --accent-bg: #1e2040;
+  --header-bg-1: #0d0d20;
+  --header-bg-2: #111130;
+  --header-bg-3: #0a1a3a;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --nav-bg: rgba(20, 20, 37, 0.92);
+  --dot-empty: #2d2d4a;
+}
+
+/* ===== 다크모드 토글 ===== */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.theme-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* ===== 네비게이션 ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-100%);
+  transition: transform 0.3s;
+}
+
+.nav.visible {
+  transform: translateY(0);
+}
+
+.nav-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 12px 48px;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+}
+
+/* ===== 이력서 컨테이너 ===== */
+.resume {
+  max-width: 800px;
+  margin: 40px auto;
+  background: var(--surface);
+  box-shadow: 0 4px 24px var(--shadow);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ===== 헤더 ===== */
+.header {
+  background: linear-gradient(135deg, var(--header-bg-1) 0%, var(--header-bg-2) 50%, var(--header-bg-3) 100%);
+  color: #ffffff;
+  padding: 48px 48px 40px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-text {
+  flex: 1;
+}
+
+.header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.title {
+  font-size: 1.15rem;
+  color: #a8b2d1;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: #ccd6f6;
+}
+
+.contact a {
+  color: #64ffda;
+}
+
+.contact a:hover {
+  color: #ffffff;
+}
+
+/* 프로필 사진 */
+.profile-photo {
+  flex-shrink: 0;
+}
+
+.photo-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== 섹션 ===== */
+.section {
+  padding: 36px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+}
+
+/* ===== 스크롤 애니메이션 ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== 자기소개 ===== */
+.about-text {
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.8;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.about-card {
+  padding: 20px;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+
+.about-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(67, 97, 238, 0.1);
+}
+
+.about-icon {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.about-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.about-card p {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+/* ===== 스킬 상세 ===== */
+.skill-detail-category {
+  margin-bottom: 28px;
+}
+
+.skill-detail-category:last-child {
+  margin-bottom: 0;
+}
+
+.skill-detail-category > h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  background: var(--accent-bg);
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.skill-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skill-detail-item {
+  padding: 16px 20px;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.skill-detail-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+}
+
+.skill-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.skill-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.skill-level {
+  display: flex;
+  gap: 4px;
+}
+
+.skill-level .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-empty);
+  transition: background 0.2s;
+}
+
+.skill-level .dot.filled {
+  background: var(--accent);
+}
+
+.skill-desc {
+  font-size: 0.88rem;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+/* ===== 타임라인 ===== */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-item {
+  padding-left: 20px;
+  border-left: 3px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.timeline-item:hover {
+  border-left-color: var(--accent);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.timeline-header h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.company {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-left: 16px;
+  padding-top: 2px;
+}
+
+.timeline-desc {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline-desc li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 6px;
+  font-size: 0.93rem;
+  color: var(--text-sub);
+}
+
+.timeline-desc li::before {
+  content: '\25B8';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* ===== 프로젝트 기술 태그 ===== */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tech-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 4px;
+}
+
+/* ===== 프로젝트 링크 ===== */
+.project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.project-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.project-links a:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ===== 푸터 ===== */
+.footer {
+  text-align: center;
+  padding: 24px 48px;
+  background: var(--surface-alt);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ===== 인쇄 스타일 ===== */
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .theme-toggle,
+  .nav {
+    display: none !important;
+  }
+
+  .resume {
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .header {
+    background: #1a1a2e !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .skill-detail-item {
+    border: 1px solid #e8ecf1;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skill-level .dot.filled {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skill-detail-category > h3 {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tech-tag {
+    border: 1px solid #4361ee;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .section {
+    break-inside: avoid;
+  }
+
+  .skill-detail-category {
+    break-inside: avoid;
+  }
+
+  .timeline-item {
+    break-inside: avoid;
+  }
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 768px) {
+  .resume {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .header {
+    padding: 32px 24px;
+  }
+
+  .header-top {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .photo-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .contact {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-inner {
+    padding: 12px 24px;
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .section {
+    padding: 28px 24px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+  }
+
+  .date {
+    margin-left: 0;
+    margin-top: 4px;
+  }
+}
